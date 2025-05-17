@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: platform-backend-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    # ExternalDNS annotations for automatic Route 53 DNS management
+    external-dns.alpha.kubernetes.io/hostname: "api.dev.example.com"
+    external-dns.alpha.kubernetes.io/ttl: "300"
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - api.dev.example.com
+    secretName: dev-api-tls
+  rules:
+  - host: api.dev.example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: platform-backend-service
+            port:
+              number: 3000
