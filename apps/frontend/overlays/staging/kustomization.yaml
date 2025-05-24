@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+metadata:
+  name: platform-frontend-staging
+
+namespace: platform-staging
+
+resources:
+  - ../../base
+  - serviceaccount.yaml
+  - secretproviderclass.yaml
+
+patches:
+  - path: deployment-patch.yaml
+  - path: ingress-patch.yaml
+
+labels:
+  - includeSelectors: true
+    includeTemplates: true
+    pairs:
+      environment: staging
+
+images:
+- name: platform-frontend
+  newName: 123456789012.dkr.ecr.us-west-2.amazonaws.com/platform-frontend
+  newTag: v0.1.0-staging
