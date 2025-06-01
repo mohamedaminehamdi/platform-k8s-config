@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform-staging
+  labels:
+    name: platform-staging
+    environment: staging
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform-prod
+  labels:
+    name: platform-prod
+    environment: prod

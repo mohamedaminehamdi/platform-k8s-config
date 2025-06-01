@@ -1,0 +1,9 @@
+# Certificates are automatically created by cert-manager
+# when an Ingress resource has the following annotations:
+#   cert-manager.io/cluster-issuer: "letsencrypt-prod"
+#
+# The Ingress resources in apps/*/overlays/*/ingress-patch.yaml
+# already have this annotation, so certificates are created automatically.
+#
+# No explicit Certificate resources needed here.
+
